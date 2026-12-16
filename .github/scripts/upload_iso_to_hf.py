@@ -22,12 +22,14 @@ iso_file = Path(iso_dir) / iso_name
 if not iso_file.is_file():
     raise SystemExit(f"ISO file does not exist: {iso_file}")
 
+repo_path = f"ISO_DUMP/{iso_file.name}"
+
 HfApi(token=token).upload_file(
     path_or_fileobj=str(iso_file),
-    path_in_repo=iso_file.name,
+    path_in_repo=repo_path,
     repo_id=repo_id,
     repo_type="dataset",
-    commit_message=f"Upload {iso_file.name}",
+    commit_message=f"Upload {repo_path}",
 )
 
-print(f"Uploaded {iso_file.name} to the Hugging Face dataset {repo_id}.")
+print(f"Uploaded {iso_file.name} to {repo_path} in the Hugging Face dataset {repo_id}.")
