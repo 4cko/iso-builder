@@ -6,16 +6,19 @@ from huggingface_hub import HfApi
 
 token = os.environ.get("HF_TOKEN")
 repo_id = os.environ.get("HF_DATASET_REPO")
-iso_path = os.environ.get("ISO_PATH")
+iso_dir = os.environ.get("PATH_ISO_ENV")
+iso_name = os.environ.get("ISO_NAME")
 
 if not token:
     raise SystemExit("Set the HF_TOKEN repository secret.")
 if not repo_id:
     raise SystemExit("Set the HF_DATASET_REPO repository variable (for example: username/dataset-name).")
-if not iso_path:
-    raise SystemExit("ISO_PATH was not provided by the workflow.")
+if not iso_dir:
+    raise SystemExit("PATH_ISO_ENV was not provided by the workflow.")
+if not iso_name:
+    raise SystemExit("ISO_NAME was not provided by the workflow.")
 
-iso_file = Path(iso_path)
+iso_file = Path(iso_dir) / iso_name
 if not iso_file.is_file():
     raise SystemExit(f"ISO file does not exist: {iso_file}")
 

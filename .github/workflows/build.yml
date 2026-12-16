@@ -30,7 +30,7 @@ jobs:
               exit 1
           }
 
-          echo "ISO_PATH=$($iso.FullName)" >> $env:GITHUB_OUTPUT
+          echo "PATH_ISO_ENV=$($iso.DirectoryName)" >> $env:GITHUB_OUTPUT
           echo "ISO_NAME=$($iso.Name)" >> $env:GITHUB_OUTPUT
 
           Write-Host "Found ISO:"
@@ -48,5 +48,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO }}
-          ISO_PATH: ${{ steps.find_iso.outputs.ISO_PATH }}
+          PATH_ISO_ENV: ${{ steps.find_iso.outputs.PATH_ISO_ENV }}
+          ISO_NAME: ${{ steps.find_iso.outputs.ISO_NAME }}
         run: python .github/scripts/upload_iso_to_hf.py
